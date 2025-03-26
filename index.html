@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UD. Tiga Jaya Berkah</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@2.51.5/dist/full.css" rel="stylesheet" type="text/css" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f9fafb;
+        }
+        .sticky-header {
+            transition: background-color 0.3s ease;
+        }
+        .sticky-header.scrolled {
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+        }
+        @media (max-width: 375px) {
+            .brand-text {
+                font-size: 1.5rem;
+                font-weight: bold;
+            }
+            .nav-menu {
+                display: none;
+            }
+            .dropdown-menu {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body class="text-gray-900">
+    <header class="py-4 shadow-md bg-white fixed top-0 left-0 right-0 z-50 sticky-header">
+        <div class="container mx-auto flex flex-col items-center px-6 md:flex-row md:justify-between">
+            <div class="flex items-center space-x-3">
+                <img src="logo_tjb.png" alt="Logo" class="w-16 h-16">
+                <h1 class="text-2xl font-extrabold tracking-wide brand-text md:text-2xl">UD. Tiga Jaya Berkah</h1>
+            </div>
+            <nav>
+                <ul class="flex space-x-6 text-lg font-medium nav-menu md:flex-row md:space-x-6">
+                    <li><a href="index.html" class="hover:text-blue-600 transition">Beranda</a></li>
+                    <li><a href="tentang.html" class="hover:text-blue-600 transition">Tentang</a></li>
+                    <li><a href="produk.html" class="hover:text-blue-600 transition">Produk</a></li>
+                    <li><a href="artikel.html" class="hover:text-blue-600 transition">Artikel</a></li>
+                    <li><a href="faq.html" class="hover:text-blue-600 transition">FAQ</a></li>
+                    <li><a href="kontak.html" class="hover:text-blue-600 transition">Kontak</a></li>
+                </ul>
+                <div class="dropdown dropdown-menu hidden md:hidden">
+                    <label tabindex="0" class="btn btn-ghost text-lg">☰</label>
+                    <ul tabindex="0" class="menu dropdown-content mt-3 shadow bg-white rounded-box w-52">
+                        <li><a href="index.html">Beranda</a></li>
+                        <li><a href="tentang.html">Tentang</a></li>
+                        <li><a href="produk.html">Produk</a></li>
+                        <li><a href="artikel.html">Artikel</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="kontak.html">Kontak</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="min-h-screen flex flex-col justify-center items-center text-center px-6 bg-gray-100">
+        <h2 class="text-5xl font-bold text-gray-900">Selamat Datang di <span class="text-blue-600">UD. Tiga Jaya Berkah</span></h2>
+        <p class="mt-4 text-lg text-gray-700 max-w-2xl">Kami adalah supplier terpercaya bahan kimia, khususnya Alkohol Teknis 96%, dengan kualitas terbaik dan harga bersaing.</p>
+        <a href="produk.html" class="mt-6 px-8 py-3 bg-blue-600 rounded-full text-white font-semibold shadow-lg hover:bg-blue-500 hover:scale-105 transition">Lihat Produk</a>
+    </section>
+
+    <footer class="text-center py-6 bg-white shadow-inner border-t border-gray-300">
+        <p class="text-gray-600">&copy; 2025 UD. Tiga Jaya Berkah. All rights reserved.</p>
+        <div class="mt-2 flex justify-center space-x-4">
+            <a href="#" class="text-gray-500 hover:text-blue-600 transition"><i class="fab fa-facebook fa-lg"></i></a>
+            <a href="#" class="text-gray-500 hover:text-blue-600 transition"><i class="fab fa-instagram fa-lg"></i></a>
+            <a href="#" class="text-gray-500 hover:text-blue-600 transition"><i class="fab fa-whatsapp fa-lg"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.sticky-header');
+            header.classList.toggle('scrolled', window.scrollY > 50);
+        });
+        
+        window.addEventListener('resize', function() {
+            const brandText = document.querySelector('.brand-text');
+            const navMenu = document.querySelector('.nav-menu');
+            const dropdownMenu = document.querySelector('.dropdown-menu');
+            
+            if (window.innerWidth <= 375) {
+                brandText.textContent = "UD. TJB";
+                navMenu.style.display = "none";
+                dropdownMenu.style.display = "block";
+            } else {
+                brandText.textContent = "UD. Tiga Jaya Berkah";
+                navMenu.style.display = "flex";
+                dropdownMenu.style.display = "none";
+            }
+        });
+        
+        document.addEventListener("DOMContentLoaded", function() {
+            const brandText = document.querySelector('.brand-text');
+            const navMenu = document.querySelector('.nav-menu');
+            const dropdownMenu = document.querySelector('.dropdown-menu');
+            
+            if (window.innerWidth <= 375) {
+                brandText.textContent = "UD. TJB";
+                navMenu.style.display = "none";
+                dropdownMenu.style.display = "block";
+            }
+        });
+    </script>
+</body>
+</html>
