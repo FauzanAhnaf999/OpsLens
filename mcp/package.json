@@ -1,0 +1,26 @@
+{
+  "name": "opslens-mcp",
+  "version": "0.2.0",
+  "description": "Read-only MCP tools for investigating synthetic order-to-cash incidents",
+  "main": "index.js",
+  "scripts": {
+    "start": "tsx main.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test server.test.ts ../approval/approval.test.ts",
+    "test:approval": "tsx --test ../approval/approval.test.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}

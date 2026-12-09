@@ -1,0 +1,47 @@
+name: OpsLens CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: opslens
+          POSTGRES_PASSWORD: opslens
+          POSTGRES_DB: opslens
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U opslens -d opslens"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgres://opslens:opslens@localhost:5432/opslens
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mcp/package-lock.json
+      - run: npm ci --prefix mcp
+      - run: npm run typecheck --prefix mcp
+      - run: npm test --prefix mcp
+      - run: node evaluation/evaluate.mjs
+      - name: Apply approval audit constraints
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f approval/migrations/001_retry_approvals.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f approval/migrations/002_approval_invariants.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f approval/tests/invariants.sql
